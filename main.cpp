@@ -56,6 +56,7 @@ int main() {
             continue;
         }
 
+        // External commands will be implemented with Member 2
         cout << "Command received: " << args[0] << endl;
     }
 
