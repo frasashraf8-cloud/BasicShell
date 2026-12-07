@@ -1,13 +1,18 @@
 # BasicShell
 Repository for our OS project (Basic Shell Implementation)
 
+## Project Overview
+The Basic Shell Implementation project aims to develop a simple command-line
+interpreter using C++. The shell will allow users to enter commands, execute programs,
+manage processes, and perform basic input/output operations.
+
 ---------------------------------------------
 
-# Member 1: Shell Interface and Command Parsing
+## Member 1: Shell Interface and Command Parsing
 
 Completed the initial implementation of the shell interface using C++. The shell displays a custom command prompt ("myshell>"), accepts user input using "getline()", and parses commands into individual arguments using "std::vector" and "std::istringstream".
 
-## Implemented the two built-in commands:
+### Implemented the two built-in commands:
 
 #### - cd: Changes the shell's current working directory, including support for returning to the home directory.
 #### - exit: Terminates the shell safely.
