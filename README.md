@@ -23,6 +23,7 @@ manage processes, and perform basic input/output operations.
 - Compiler: G++
 - Virtualization: VMware Workstation
 
+---------------------------------------------
 
 ## Member 1: Shell Interface and Command Parsing
 
@@ -33,6 +34,7 @@ Completed the initial implementation of the shell interface using C++. The shell
 #### - cd: Changes the shell's current working directory, including support for returning to the home directory.
 #### - exit: Terminates the shell safely.
 
+---------------------------------------------
 
 ## Member 2: Process Creation and Command Execution
 
