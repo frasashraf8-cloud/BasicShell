@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 
-void executeCommand(const std::vector<std::string>& args);
+void executeCommand(const std::vector<std::string>& args, bool background);
+void reapFinishedChildren();
 
 #endif

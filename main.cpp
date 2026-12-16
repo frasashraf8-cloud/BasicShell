@@ -3,6 +3,7 @@
 #include <vector>
 #include <unistd.h>
 #include <cstdlib>
+#include <csignal>
 
 #include "parser.h"
 #include "executor.h"
@@ -19,11 +20,26 @@ void displayPrompt() {
     }
 }
 
+volatile sig_atomic_t childFinished = 0;
+
+void handleSIGCHLD(int) {
+    childFinished = 1;
+}
+
 int main() {
     string input;
     vector<string> args;
 
+    signal(SIGINT, SIG_IGN);
+    signal(SIGCHLD, handleSIGCHLD);
+
     while (true) {
+
+        if (childFinished) {
+            childFinished = 0;
+            reapFinishedChildren();
+        }
+
         displayPrompt();
 
         if (!getline(cin, input)) {
@@ -46,14 +62,18 @@ int main() {
             continue;
         }
 
-        if (args[0] == "help") {
+        if (args[0] == "help" or args[0] == "h") {
             cout << "\n========== Basic Shell Help ==========\n";
 
             cout << "\nBuilt-in commands:\n";
             cout << "  cd [directory]  - Change current directory\n";
             cout << "  exit            - Exit the shell\n";
-            cout << "  help            - Display available commands\n";
+            cout << "  help or h       - Display available commands\n";
 
+            cout << "\nProcess execution:\n";
+            cout << "  &               - Run command in background\n";
+            cout << "  Ctrl+C          - Interrupt foreground process\n";
+            
             cout << "\nExternal commands:\n";
             cout << "  ls              - List directory contents\n";
             cout << "  pwd             - Display current directory\n";
@@ -96,7 +116,18 @@ int main() {
             continue;
         }
 
-        executeCommand(args);
+        bool background = false;
+
+        if (!args.empty() && args.back() == "&") {
+            background = true;
+            args.pop_back();
+        }
+
+        if (args.empty()) {
+            continue;
+        }
+
+        executeCommand(args, background);
     }
 
     return 0;

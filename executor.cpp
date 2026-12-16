@@ -9,10 +9,19 @@
 #include <sys/wait.h>
 #include <cstdlib>
 #include <cerrno>
+#include <csignal>
 
 using namespace std;
 
-void executeCommand(const vector<string>& args) {
+void reapFinishedChildren() {
+    int status;
+
+    while (waitpid(-1, &status, WNOHANG) > 0) {
+        
+    }
+}
+
+void executeCommand(const vector<string>& args, bool background) {
 
     if (args.empty()) {
         return;
@@ -36,6 +45,8 @@ void executeCommand(const vector<string>& args) {
 
         argv.push_back(nullptr);
 
+        signal(SIGINT, SIG_DFL);
+
         execvp(argv[0], argv.data());
 
         perror("execvp");
@@ -43,13 +54,20 @@ void executeCommand(const vector<string>& args) {
 
     } else {
 
-        int status;
+        if(background){
+            cout << "Process running in background with PID: " << pid << endl;
+            return;
+        }
+        else{
 
-        while (waitpid(pid, &status, 0) == -1) {
+            int status;
 
-            if (errno != EINTR) {
-                perror("waitpid");
-                break;
+            while (waitpid(pid, &status, 0) == -1) {
+
+                if (errno != EINTR) {
+                    perror("waitpid");
+                    break;
+                }
             }
         }
     }
