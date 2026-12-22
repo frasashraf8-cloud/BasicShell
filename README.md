@@ -1,68 +1,126 @@
-# BasicShell Implementation
-Repository for our OS project (Basic Shell Implementation)
+# Basic Shell Implementation
 
 ## Project Overview
-The Basic Shell Implementation project aims to develop a simple command-line
-interpreter using C++. The shell will allow users to enter commands, execute programs,
-manage processes, and perform basic input/output operations.
 
-## Main Features
-#### Our shell will support:
-- Command Execution: Execute external Linux programs.
-- Built-in Commands: Support commands such as cd and exit.
-- Background Processes: Execute commands using &.
-- Input/Output Redirection: Support < and >.
-- Piping: Allow commands to communicate using |.
-- Signal Handling: Handle signals such as SIGINT and SIGCHLD.
+Basic Shell is a simple command-line interface (CLI) developed in C++ on Linux. It allows users to execute built-in and external commands, manage foreground and background processes, redirect input and output, and connect commands using pipes.
 
+The project demonstrates fundamental Operating Systems concepts, including process creation, process execution, process synchronization, file descriptor management, and signal handling.
+
+## Features
+
+### 1. Built-in Commands
+- `cd [directory]`: Changes the current working directory.
+- `exit`: Terminates the shell.
+- `help`: Displays available commands and usage information.
+
+### 2. External Command Execution
+- Uses `fork()` to create child processes.
+- Uses `execvp()` to execute external Linux programs.
+- Uses `waitpid()` to manage foreground processes.
+- Supports common Linux commands such as `ls`, `pwd`, `cat`, `mkdir`, `echo`, and others.
+
+### 3. Background Processes
+- Supports running commands in the background using `&`.
+- Allows the shell to continue accepting commands while background processes execute.
+- Displays the process ID (PID) of background processes.
+
+Example:
+```bash
+sleep 5 &
+```
+
+### 4. Input and Output Redirection
+- Input redirection (`<`) reads command input from a file.
+- Output redirection (`>`) writes command output to a file.
+- Uses `open()` and `dup2()` to manage file descriptors.
+
+Examples:
+```bash
+cat < input.txt
+echo Hello > output.txt
+```
+
+### 5. Piping
+- Supports connecting two commands using the pipe operator (`|`).
+- Redirects the standard output of the first command to the standard input of the second command.
+- Uses `pipe()` and `dup2()` for inter-process communication.
+- Supports one pipe between two commands.
+
+Example:
+```bash
+ls | grep cpp
+```
+
+### 6. Signal Handling
+- Handles `SIGINT` to allow foreground processes to be interrupted using Ctrl+C without terminating the shell.
+- Handles `SIGCHLD` to detect completed child processes and support background process cleanup.
 
 ## Technologies Used
-- Programming Language: C++
-- Operating System: Kali Linux
-- Code Editor: Visual Studio Code
-- Compiler: G++
-- Virtualization: VMware Workstation
+- C++
+- Linux (Kali Linux)
+- GCC / G++
+- Linux system calls and POSIX APIs
 
----------------------------------------------
+## Project Structure
 
-## Member 1: Shell Interface and Command Parsing
+```text
+BasicShell/
+├── main.cpp
+├── parser.cpp
+├── parser.h
+├── executor.cpp
+├── executor.h
+├── README.md
+└── .gitignore
+```
 
-Completed the initial implementation of the shell interface using C++. The shell displays a custom command prompt ("myshell>"), accepts user input using "getline()", and parses commands into individual arguments using "std::vector" and "std::istringstream".
+| File | Description |
+|---|---|
+| `main.cpp` | Main shell loop, prompt, built-in commands, and command handling. |
+| `parser.cpp` | Parses user input into command arguments. |
+| `parser.h` | Parser function declaration. |
+| `executor.cpp` | Process execution, background processes, signals, redirection, and piping. |
+| `executor.h` | Executor function declarations. |
 
-### Implemented the two built-in commands:
+## Compilation and Execution
 
-#### - cd: Changes the shell's current working directory, including support for returning to the home directory.
-#### - exit: Terminates the shell safely.
+### Requirements
+- Linux operating system
+- G++ compiler
+- C++17 support
 
----------------------------------------------
+### Compile
+```bash
+g++ -Wall -Wextra -std=c++17 main.cpp parser.cpp executor.cpp -o myshell
+```
 
-## Member 2: Process Creation and Command Execution
+### Run
+```bash
+./myshell
+```
 
-Implemented external command execution using Linux process management system calls.
+## Example Commands
 
-### Implemented Features
+```bash
+help
+pwd
+ls
+cd ..
+echo Hello
+sleep 5 &
+cat < input.txt
+echo Hello > output.txt
+ls | grep cpp
+exit
+```
 
-- **Process Creation (`fork()`):** Creates a child process to execute external commands.
-- **Command Execution (`execvp()`):** Executes external Linux programs within the child process.
-- **Foreground Process Management (`waitpid()`):** Makes the parent shell wait for foreground commands to finish before displaying the next prompt.
-- **Error Handling:** Handles process creation failures and unsuccessful command execution.
-- **Process Separation:** Maintains the shell as the parent process while external commands execute in child processes.
+## Project Scope and Limitations
 
-### Additional Improvement
+- Piping currently supports one pipe connecting two commands.
+- Input and output redirection are supported using `<` and `>`.
+- The shell supports basic whitespace-based command parsing.
+- Advanced shell features such as multiple pipes, command chaining, and full job control are outside the current project scope.
 
-- Updated the shell prompt to display the current working directory using `getcwd()`.
-- Added a `help` built-in command to display available built-in and common external commands.
+## Project Status
 
-### Files
-
-- `executor.cpp`
-- `executor.h`
-- Updated `main.cpp`
-
-The implementation was compiled and tested successfully on Kali Linux, with external commands executing through the shell.
-
-Added basic input validation and error handling, including handling empty commands and invalid directory paths.
-
-Organized the implementation into three files: "main.cpp", "parser.cpp", and "parser.h".
-
-The project was compiled and tested successfully on Kali Linux. The source files were also uploaded to the team's GitHub repository.
+The required Basic Shell features have been implemented and tested, including built-in commands, external command execution, background processes, signal handling, input/output redirection, and piping.
